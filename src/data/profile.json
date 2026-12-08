@@ -386,9 +386,8 @@
    },
    "methods": [],
    "playbook": [
-    "pm/raid",
-    "pm/workplan",
-    "pm/stakeholder",
+    "pm/constraints",
+    "pm/stakeholders",
     "data/workflow"
    ],
    "skills": [
@@ -543,7 +542,11 @@
    "playbook": [
     "data/modeling",
     "data/workflow",
-    "pm/raid"
+    "pm/constraints",
+    "pm/worksheet",
+    "pm/context",
+    "pm/stakeholders",
+    "pm/scope"
    ],
    "skills": [
     "Python",
@@ -690,7 +693,12 @@
     "consulting/hypothesis",
     "consulting/issue-tree",
     "data/metric-tree",
-    "consulting/exec"
+    "consulting/exec",
+    "pm/worksheet",
+    "pm/criteria",
+    "pm/scope",
+    "pm/constraints",
+    "pm/sources"
    ],
    "skills": [
     "SQL",
@@ -792,7 +800,12 @@
     "consulting/issue-tree",
     "consulting/sizing",
     "consulting/breakeven",
-    "data/modeling"
+    "data/modeling",
+    "pm/worksheet",
+    "pm/context",
+    "pm/criteria",
+    "pm/scope",
+    "pm/sources"
    ],
    "skills": [
     "SQL",
@@ -895,8 +908,9 @@
    "playbook": [
     "data/segmentation",
     "consulting/prioritize",
-    "pm/workplan",
-    "pm/measure"
+    "pm/constraints",
+    "pm/criteria",
+    "pm/stakeholders"
    ],
    "skills": [
     "RFM",
@@ -997,7 +1011,8 @@
     "consulting/issue-tree",
     "consulting/hypothesis",
     "data/metric-tree",
-    "data/storytelling"
+    "data/storytelling",
+    "pm/sources"
    ],
    "skills": [
     "Issue tree",
@@ -1096,9 +1111,9 @@
    },
    "methods": [],
    "playbook": [
-    "pm/charter",
+    "pm/worksheet",
     "consulting/breakeven",
-    "pm/rice"
+    "pm/scope"
    ],
    "skills": [
     "Product design",
@@ -1195,7 +1210,7 @@
    },
    "methods": [],
    "playbook": [
-    "pm/stakeholder",
+    "pm/stakeholders",
     "data/metric-tree",
     "consulting/exec"
    ],
@@ -1295,7 +1310,6 @@
    "methods": [],
    "playbook": [
     "data/workflow",
-    "pm/rice",
     "data/storytelling"
    ],
    "skills": [

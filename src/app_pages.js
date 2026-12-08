@@ -13,7 +13,7 @@ const pbItem = ref => { const [tr, it] = String(ref).split("/"); const T = TRACK
 const tkTags = tracks => `<span class="tk">${(tracks || []).map(x => `<i>${esc(roleName(x).split(/[／/]/)[0])}</i>`).join("")}</span>`;
 function caseCard(c){
   return `<button class="case-card" data-case="${c.id}">
-    <div class="cc-meta"><span>${esc(tx(c.type))} · ${esc(c.period)}</span><span class="cc-res">${esc(tx(c.result))}</span></div>
+    <div class="cc-meta"><span class="cc-when"><span>${esc(tx(c.type))}</span><span class="cc-per">${esc(c.period)}</span></span><span class="cc-res">${esc(tx(c.result))}</span></div>
     <h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.summary))}</p>
     <div class="cc-metrics">${(c.metrics || []).slice(0,3).map(m => `<div><b>${esc(m.v)}</b><span>${esc(tx(m.k))}</span></div>`).join("")}</div>
     <div class="cc-foot">${tkTags(c.tracks)}<span class="go">${t("readCase")}</span></div></button>`;

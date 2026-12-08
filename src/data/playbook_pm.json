@@ -1,113 +1,116 @@
 {
  "id": "pm",
  "name": {
-  "zh": "專案管理",
-  "en": "Project Management"
+  "zh": "問題定義與推動",
+  "en": "Problem Framing & Delivery"
  },
  "role": {
   "zh": "對應職能：專案經理（Project Manager）",
   "en": "For: Project Manager roles"
  },
  "tagline": {
-  "zh": "把模糊目標變成可交付的計畫：範圍清楚、節奏穩定、風險看得見。",
-  "en": "Turn fuzzy goals into shippable plans: clear scope, steady cadence, visible risk."
+  "zh": "先把題目定義對，再推動：一張問題陳述表，確認決策者、成功標準、範圍與限制。",
+  "en": "Define the problem right, then drive it: one problem statement worksheet to pin down deciders, success criteria, scope and constraints."
  },
  "intro": {
-  "zh": "專案管理的核心不是甘特圖，而是讓一群人在固定期限內，對「做什麼、不做什麼、怎樣算成功」有共識。我曾帶 8 人團隊在一個月內跑完 4 個衝刺，也獨自把這個網站從資料管線做到自動部署上線。兩者用的是同一套方法：先定義成功，再用假設排工作、用指標驗成效。",
-  "en": "Project management is less about Gantt charts than about getting a group of people to agree, against a fixed deadline, on what to build, what not to build and what success means. I led an 8-person team through 4 sprints in one month, and I shipped this website on my own, from data pipeline to automated deployment. Both ran on the same method: define success first, sequence work by hypothesis and verify impact with metrics."
+  "zh": "專案管理的核心不是甘特圖，而是在動工前把題目定義清楚：誰要點頭、做到什麼算成功、在哪裡解、有多少資源。以下用麥肯錫的問題陳述表（Problem Statement Worksheet）：先把原始問題改寫成一句可衡量的問題陳述，再逐格填六個欄位，每一格都附上我在專案裡的實際做法。",
+  "en": "Project management is not about Gantt charts; it is about defining the problem before work starts: who must say yes, what counts as success, where we may solve it and with what. I use McKinsey's Problem Statement Worksheet: rewrite the raw ask into one measurable problem statement, then fill six boxes, each with how I actually did it on a project."
  },
  "principles": [
   {
    "zh": [
-    "先定義成功",
-    "動工前寫下可衡量的成功標準，以及明確不做的範圍。"
+    "先改寫問題，再動工",
+    "把一句口語的要求改寫成具體、可衡量、有期限的問題陳述。"
    ],
    "en": [
-    "Define done first",
-    "Write measurable success criteria and explicit out-of-scope items before any work starts."
+    "Rewrite before you start",
+    "Turn a casual ask into a specific, measurable, time-bound problem statement."
    ]
   },
   {
    "zh": [
-    "小步驗證再放大",
-    "先用小範圍測試確認方向，再決定要不要加碼投入。"
+    "先找決策者，再定標準",
+    "成功的規則由決策者訂；否決者的底線要在方案成形前就問清楚。"
    ],
    "en": [
-    "Validate small, then scale",
-    "Test on a small scale to confirm the direction before deciding whether to invest more."
+    "Deciders before criteria",
+    "Decision makers set the rules of success; get veto players' guardrails before the solution takes shape."
    ]
   },
   {
    "zh": [
-    "讓風險與決策看得見",
-    "RAID 與 RACI 公開透明；問題早一週浮上檯面，就省下一週救火。"
+    "小戰場先贏",
+    "先把範圍縮小、做出看得到的成果，累積信任再擴大。"
    ],
    "en": [
-    "Make risks and decisions visible",
-    "Keep RAID and RACI in the open; surfacing an issue a week early saves a week of firefighting."
+    "Win a small battlefield first",
+    "Narrow the scope, deliver something visible, and widen it once trust is earned."
    ]
   }
  ],
  "items": [
   {
-   "id": "charter",
+   "id": "worksheet",
    "name": {
-    "zh": "專案章程與成功定義",
-    "en": "Project Charter & Definition of Success"
+    "zh": "問題陳述表：一張表把題目定義清楚",
+    "en": "Problem Statement Worksheet: define the problem on one page"
    },
    "oneLiner": {
-    "zh": "一頁寫清楚為何做、做什麼、不做什麼、怎樣算成功，作為所有決策的錨點。",
-    "en": "One page stating why, what, what not and what success means: the anchor for every later decision."
+    "zh": "把一句口語的要求，改寫成具體、可衡量、有期限的問題，再用六格確認背景、決策者、成功標準、範圍、限制與資訊來源。",
+    "en": "Rewrite a casual ask into one specific, measurable, time-bound problem, then use six boxes to pin down context, decision makers, success criteria, scope, constraints and sources."
    },
    "when": {
     "zh": [
-     "專案啟動或換手時，需要對齊期望",
-     "範圍開始膨脹、需求不斷追加時",
-     "要向主管或客戶爭取資源與授權時"
+     "接到一句很模糊的要求，例如「我想增加營收」「效率好不好」",
+     "專案牽涉多個部門、需要主管核准",
+     "動工前想確認：做到什麼程度才算完成"
     ],
     "en": [
-     "At kickoff or handover, to align expectations",
-     "When scope starts creeping and requests keep piling up",
-     "When you need resources or a mandate from a sponsor or client"
+     "You receive a vague ask such as \"grow revenue\" or \"are we efficient?\"",
+     "The work spans several teams and needs sign-off",
+     "Before starting, you need to know what done looks like"
     ]
    },
    "steps": {
     "zh": [
-     "用一句話寫問題陳述：誰、遇到什麼問題、代價多大",
-     "列出範圍內與範圍外，範圍外要寫得比範圍內更具體",
-     "定 1 個主要成功指標＋2–3 個護欄指標，含基準值與期限",
-     "寫明限制（時間、預算、資料、法規）與關鍵假設",
-     "列出 sponsor 與決策者，簽核後才開工"
+     "寫下原始問題（對方的原話），判斷它能不能解",
+     "改寫成一句問題陳述：誰、要做什麼決定、達到什麼、何時之前",
+     "依序填六格：背景 → 決策者與利害關係人 → 成功標準 → 範圍 → 限制 → 資訊來源",
+     "簡單任務在腦中跑一遍就好；牽涉大、風險高的，把整張表寫出來給相關的人確認",
+     "填不出來的格子標「待確認」，並寫下該問誰"
     ],
     "en": [
-     "Write a one-sentence problem statement: who, what problem, and what it costs",
-     "List in-scope and out-of-scope; make out-of-scope more specific than in-scope",
-     "Set 1 primary success metric plus 2–3 guardrails, each with a baseline and a deadline",
-     "State constraints (time, budget, data, regulation) and key assumptions",
-     "Name the sponsor and decision-makers; get sign-off before work begins"
+     "Write the raw ask in the asker's words and judge whether it is solvable",
+     "Rewrite it as one problem statement: who decides what, to reach what, by when",
+     "Fill the six boxes in order: context → decision makers → success criteria → scope → constraints → sources",
+     "Run it in your head for small tasks; write the full table and get it confirmed for big or risky ones",
+     "Mark any box you cannot fill as TBD and name who to ask"
     ]
    },
    "example": {
-    "zh": "玉山 Origin 企劃（團隊提案）的問題陳述：「約 20–28 歲的學生與社會新鮮人剛開第一個薪轉或數位帳戶，但記帳麻煩、理財知識不足。」\n產品範圍包含銀行交易自動記帳、AI 分類與理財里程碑等；商業模式分層：學生方案免費作為策略投資，Premium 付費，再帶動信用卡、證券與貸款的交叉銷售。\n財務上的成功標準則以回收期、IRR 與生態系交叉銷售率衡量。",
-    "en": "E.SUN Origin (team business plan) started from one problem statement: \"Students and new graduates aged roughly 20–28 are opening their first salary or digital account, but bookkeeping is tedious and financial literacy is low.\"\nScope included automatic bookkeeping from bank transactions, AI categorization and financial milestones; the model was tiered: a free College Plan as a strategic investment, a paid Premium tier, then cross-sell into cards, securities and loans.\nFinancial success was framed as payback period, IRR and ecosystem cross-sell rate."
+    "zh": "保單作業效率：高層的原話是「效率好不好」。改寫成「新契約、保全、理賠三條作業線，哪裡最慢、瓶頸在哪、人力是否匹配、之後怎麼追蹤」，再逐格確認：成功標準用扣掉等客戶時間的可控時效與 P50／P90；範圍限定三條作業線；限制是只能用現有資料、只匯出彙總數字。",
+    "en": "Policy operations efficiency: the leadership ask was \"are we efficient?\". I rewrote it as \"across new business, servicing and claims, where is it slowest, what is the bottleneck, does staffing fit, and how do we track it?\", then filled each box: success measured as controllable cycle time at P50/P90, scope limited to three lines of work, and constraints of existing data and aggregate-only exports."
    },
    "template": {
-    "zh": "專案章程（一頁）\n問題陳述：〔誰〕在〔情境〕遇到〔問題〕，造成〔代價〕\n目標：在〔期限〕前把〔主要指標〕從〔基準〕提升到〔目標〕\n護欄指標：〔不能變差的指標〕\n範圍內：〔…〕\n範圍外：〔…〕\n限制與假設：〔時間／預算／資料／法規〕\n利害關係人：Sponsor〔…〕、決策者〔…〕、核心團隊〔…〕\n里程碑：〔日期〕－〔交付物〕",
-    "en": "Project charter (one page)\nProblem: [who] faces [problem] in [context], costing [impact]\nGoal: move [primary metric] from [baseline] to [target] by [date]\nGuardrails: [metrics that must not get worse]\nIn scope: [...]\nOut of scope: [...]\nConstraints & assumptions: [time / budget / data / regulation]\nStakeholders: sponsor [...], decision-maker [...], core team [...]\nMilestones: [date] – [deliverable]"
+    "zh": "原始問題：「……」\n問題陳述：〔誰〕應如何〔做什麼〕，才能在〔期限〕前達成〔可衡量的目標〕？\n1 背景：為什麼是現在？之前發生了什麼？\n2 決策者：誰必須點頭？誰不能說不？誰只是給建議？\n3 成功標準：量化指標＋質性條件；口徑與比較期間\n4 範圍：哪些主題／部門／產品／地區在內、哪些在外？\n5 限制：人力、預算、最後期限；快／好／便宜的優先順序\n6 資訊來源：先自己查過，再問誰、看哪些資料？",
+    "en": "Raw ask: \"…\"\nProblem statement: How should [who] [do what] to reach [measurable goal] by [when]?\n1 Context: why now, and what happened before?\n2 Decision makers: who must say yes, who must not say no, who only advises?\n3 Success criteria: KPIs plus qualitative conditions; definitions and comparison periods\n4 Scope: which topics, teams, products, regions are in or out?\n5 Constraints: people, budget, hard deadline; priority among fast, good and cheap\n6 Sources: what you checked yourself first, then whom to ask and what to read"
    },
    "pitfalls": {
     "zh": [
-     "成功指標寫成活動量（辦了幾場），而不是結果",
-     "只寫範圍內、範圍外留白，需求就會無限追加",
-     "章程寫完就束之高閣，範圍變更時沒有回頭更新"
+     "直接照字面開工，沒有先改寫成可衡量的問題",
+     "以為提問的人就是做決定的人",
+     "表填完就收起來，沒有讓決策者確認"
     ],
     "en": [
-     "Success defined as activity (events held) rather than outcomes",
-     "Only in-scope is written; a blank out-of-scope invites endless additions",
-     "The charter is filed and forgotten, never updated when scope changes"
+     "Starting on the literal ask without rewriting it into a measurable problem",
+     "Assuming the person asking is the person deciding",
+     "Filling the table and filing it away without the decision maker confirming it"
     ]
    },
    "cases": [
+    "opsx",
+    "mlops",
+    "cardif",
     "esun"
    ],
    "links": [
@@ -118,337 +121,385 @@
    ]
   },
   {
-   "id": "stakeholder",
+   "id": "context",
    "name": {
-    "zh": "利害關係人與 RACI",
-    "en": "Stakeholders & RACI"
+    "zh": "背景：為什麼是現在？",
+    "en": "Context: why now?"
    },
    "oneLiner": {
-    "zh": "先畫出誰有權力、誰在乎，再用 RACI 講清楚每個決策由誰拍板。",
-    "en": "Map who has power and who cares, then use RACI to make clear who decides what."
+    "zh": "先弄清楚觸發事件與前因後果，用它在一開始就排除不切實際的方向。",
+    "en": "Understand the trigger and the history first, and use it to rule out unrealistic directions early."
    },
    "when": {
     "zh": [
-     "跨部門或多方合作，責任邊界模糊時",
-     "決策卡關，同一件事好幾個人都說了算時",
-     "向高層報告或爭取支持之前"
+     "接手別人做到一半的專案",
+     "同一個問題以前被處理過卻沒解決",
+     "想知道為什麼主管現在突然在意這件事"
     ],
     "en": [
-     "Cross-functional or multi-party work with blurry ownership",
-     "Decisions stall because several people think they own them",
-     "Before an executive readout or a request for support"
+     "Taking over work someone else started",
+     "The problem was tackled before and not solved",
+     "You need to know why leadership cares about it now"
     ]
    },
    "steps": {
     "zh": [
-     "列出所有利害關係人，依權力 × 關注度放進 2×2",
-     "依象限經營：高權力高關注密切合作、高權力低關注讓其滿意、低權力高關注保持告知",
-     "交付物與決策當列、角色當欄，填入 RACI",
-     "檢查每列恰好一個 A；沒有 R 或多個 A 都要修正",
-     "重要會議前一對一預先溝通，會上只做決策"
+     "問觸發事件：最近發生了什麼，讓這件事變急？",
+     "看前因：趨勢變化、過去做過的嘗試、為什麼沒成功",
+     "看時間軸：有沒有已知的期限或人事時程",
+     "用背景刪掉不可能的方向，不浪費時間在上面"
     ],
     "en": [
-     "List every stakeholder and place them on a power × interest 2×2",
-     "Manage by quadrant: high power & interest, work closely; high power, low interest, keep satisfied; low power, high interest, keep informed",
-     "Put deliverables and decisions in rows, roles in columns, and fill in RACI",
-     "Check each row has exactly one A; fix rows with no R or several As",
-     "Pre-wire key people one-on-one so the meeting itself is for deciding"
+     "Ask about the trigger: what happened recently that made this urgent?",
+     "Look at the history: trend shifts, earlier attempts and why they failed",
+     "Check the timeline: known deadlines or leadership changes",
+     "Use the context to cut directions that cannot work"
     ]
    },
    "example": {
-    "zh": "例如：連鎖餐飲導入新 CRM。財務長權力高但關注低，每月一頁進度即可；門市店長關注高，要讓他們早期參與測試，否則上線時最大的阻力會來自第一線。\n對外同樣是利害關係人經營：在 RiverBien 顧問公司支援旗艦研討會時，從 300+ 次陌生開發接觸轉成 100+ 家客戶組織，並確保高階主管（C-level）出席。",
-    "en": "Generic example: a restaurant chain rolling out a new CRM. The CFO has high power but low interest, so a one-page monthly update is enough; store managers care a lot, so involve them early in testing, or the strongest resistance at launch will come from the front line.\nThe same applies externally: supporting RiverBien's flagship seminar, I converted 300+ cold outbound touchpoints into 100+ client organizations and secured C-suite attendance."
+    "zh": "行銷模型維運：接手時先讀執行 log 與結案報告，才知道名單數量下滑、正式機與測試機版本對不上，這決定了「先找回基準版本、再修資料」的順序。",
+    "en": "Marketing model operations: reading the run logs and the project report first showed that list volumes had fallen and the production and test code had drifted apart, which set the order: recover the baseline first, then fix the data."
    },
    "template": {
-    "zh": "RACI 矩陣\n交付物／決策 ｜ Sponsor ｜ PM ｜ 資料團隊 ｜ 業務單位\n〔專案範圍〕 ｜ A ｜ R ｜ C ｜ C\n〔資料取得〕 ｜ I ｜ A ｜ R ｜ C\n〔上線決策〕 ｜ A ｜ R ｜ C ｜ C\nR＝執行　A＝最終負責（每列僅一個）　C＝事前諮詢　I＝事後告知",
-    "en": "RACI matrix\nDeliverable / decision | Sponsor | PM | Data team | Business unit\n[Project scope] | A | R | C | C\n[Data access] | I | A | R | C\n[Go-live decision] | A | R | C | C\nR = does the work   A = accountable (exactly one per row)   C = consulted before   I = informed after"
+    "zh": "觸發事件：……\n過去做過：……（結果：……）\n時間軸：……\n因此排除的方向：……",
+    "en": "Trigger: …\nTried before: … (result: …)\nTimeline: …\nDirections ruled out as a result: …"
    },
    "pitfalls": {
     "zh": [
-     "同一列出現兩個 A，出事時彼此推給對方",
-     "只經營高層，忽略會實際執行或抵制的第一線",
-     "RACI 做完不公開，大家仍憑印象分工"
+     "只看現在的數字，沒問之前試過什麼",
+     "把背景寫成一大段歷史，沒有拿來刪方向"
     ],
     "en": [
-     "Two As on one row, so each points at the other when things go wrong",
-     "Managing only executives and ignoring the front line who execute or resist",
-     "A RACI that is never shared, so people still divide work by impression"
+     "Looking only at today's numbers without asking what was tried",
+     "Writing context as a long history instead of using it to cut options"
     ]
    },
    "cases": [
+    "mlops",
+    "cardif"
+   ],
+   "links": []
+  },
+  {
+   "id": "stakeholders",
+   "name": {
+    "zh": "決策者與利害關係人：誰要點頭？",
+    "en": "Decision makers & stakeholders: who must say yes?"
+   },
+   "oneLiner": {
+    "zh": "提問的人不一定是做決定的人。先畫出誰必須點頭、誰不能說不、誰只是給建議。",
+    "en": "The asker is not always the decider. Map who must say yes, who must not say no, and who only advises."
+   },
+   "when": {
+    "zh": [
+     "方案需要主管核准或跨部門配合",
+     "牽涉法遵、資安、個資",
+     "利害關係人一多，溝通開始失控"
+    ],
+    "en": [
+     "The plan needs sign-off or cross-team help",
+     "Compliance, security or personal data is involved",
+     "Too many stakeholders and communication starts to slip"
+    ]
+   },
+   "steps": {
+    "zh": [
+     "列出回報鏈，一路往上到最終決策者",
+     "分三類：必須點頭的（推動者）、不能說不的（否決者，例如法遵、資安）、只給建議的",
+     "了解每個人：過去怎麼做決定、風險偏好、在意什麼",
+     "方案還在成形時，就先問否決者的底線（護欄）",
+     "話術：「這件事要推動成功，中間還需要經過誰同意？相關主管已經知道了嗎？」",
+     "記得：n 個人之間有 n(n−1)/2 條溝通線，人越多越要集中窗口"
+    ],
+    "en": [
+     "List the reporting chain up to the final decider",
+     "Sort into three: who must say yes (champions), who must not say no (veto players such as compliance or security), and who only advises",
+     "Learn each one: how they decided before, their risk appetite, what they care about",
+     "Ask veto players for their guardrails while the solution is still taking shape",
+     "Script: \"For this to succeed, who else has to approve it? Do the other managers know yet?\"",
+     "Remember: n people have n(n−1)/2 lines of communication, so keep one point of contact as the group grows"
+    ]
+   },
+   "example": {
+    "zh": "模型上版：必須點頭的是主管（在提取要求中核准）；不能說不的是資安，所以含姓名與身分證的名單附件改成預設不寄，先守住底線再談功能。",
+    "en": "Model releases: the manager must say yes (approving the pull request); security must not say no, so attachments with names and ID numbers were switched off by default, settling the guardrail before the features."
+   },
+   "template": {
+    "zh": "最終決策者：……\n必須點頭：……\n不能說不：……（底線：……）\n只給建議：……\n下一步要先找：……",
+    "en": "Final decider: …\nMust say yes: …\nMust not say no: … (guardrail: …)\nAdvisers: …\nTalk to first: …"
+   },
+   "pitfalls": {
+    "zh": [
+     "只跟提問的人確認，等到最後才發現還有人能否決",
+     "否決者最後才知道，整個方案被打回重做"
+    ],
+    "en": [
+     "Confirming only with the asker and finding a veto player at the end",
+     "Veto players hearing about it last and sending the plan back"
+    ]
+   },
+   "cases": [
+    "mlops",
+    "vcs",
+    "laowang",
     "riverbien"
-   ]
+   ],
+   "links": []
   },
   {
-   "id": "workplan",
+   "id": "criteria",
    "name": {
-    "zh": "工作計畫與衝刺節奏",
-    "en": "Workplan & Sprint Cadence"
+    "zh": "成功標準：做到什麼才算成功？",
+    "en": "Success criteria: what counts as success?"
    },
    "oneLiner": {
-    "zh": "依假設拆解工作、以衝刺推進、盯緊關鍵路徑，讓進度每週都看得見。",
-    "en": "Break work down by hypothesis, move in sprints and watch the critical path, so progress is visible every week."
+    "zh": "量化指標加上質性條件，並把定義與比較期間講清楚。決策者訂規則，所以先問決策者再定標準。",
+    "en": "Quantitative KPIs plus qualitative conditions, with definitions and comparison periods agreed. Decision makers set the rules, so ask them before fixing the criteria."
    },
    "when": {
     "zh": [
-     "期限固定、範圍有彈性的專案",
-     "多人並行，需要知道誰卡住誰時",
-     "探索型題目，答案要邊做邊收斂"
+     "每個人心中的「成功」不一樣",
+     "同一個指標有不同口徑（例如毛額還是淨額）",
+     "專案做完要能說服別人有效"
     ],
     "en": [
-     "Fixed deadline, flexible scope",
-     "Many people working in parallel who need to see who is blocking whom",
-     "Exploratory problems where the answer converges as you go"
+     "Everyone has a different idea of success",
+     "One metric has several definitions (for example gross or net)",
+     "You will need to prove the work made a difference"
     ]
    },
    "steps": {
     "zh": [
-     "從最終交付倒推：每個假設需要哪些分析、資料與負責人",
-     "切成約一週的衝刺，每個衝刺結束都要有可檢視的產出",
-     "找出關鍵路徑（例如資料取得），最早啟動、每天追蹤",
-     "固定節奏：每日 15 分鐘站立會議、每週檢視並調整優先序",
-     "衝刺結束時放下被推翻的假設，把人力移往有希望的方向"
+     "話術：「做到什麼結果，你會覺得這件事非常成功？」",
+     "訂量化指標，並對齊口徑與比較期間",
+     "補上質性條件：不能變差的事，例如客訴、員工負擔、法規",
+     "由公司目標往下拆到部門與個人的週、月、季目標",
+     "還不知道的標「待確認」，並寫下負責定義它的人"
     ],
     "en": [
-     "Work back from the final deliverable: for each hypothesis, list analyses, data and an owner",
-     "Slice into roughly one-week sprints, each ending with a reviewable output",
-     "Find the critical path (e.g. data access), start it first and track it daily",
-     "Fix the rhythm: a 15-minute daily stand-up, plus a weekly review and reprioritization",
-     "At each sprint end, drop disproven hypotheses and move people to promising ones"
+     "Script: \"What result would make you call this a big success?\"",
+     "Set the KPIs and agree on definitions and comparison periods",
+     "Add qualitative conditions: what must not get worse, such as complaints, workload or regulation",
+     "Cascade from the company goal to team and personal weekly, monthly and quarterly goals",
+     "Mark unknowns TBD and name who owns the definition"
     ]
    },
    "example": {
-    "zh": "撈王會員成長專案：我擔任組長，帶 8 人團隊在一個月內跑完 4 個衝刺，負責工作計畫、假設排序與最終交付。\n診斷收斂成 5 個假設：下午茶與宵夜兩個時段缺口、試用客的首訪體驗、成長客缺乏回訪理由、會員制度偏交易而非關係；工作計畫就圍繞這些假設的驗證與排序展開。",
-    "en": "Laowang Hot Pot member-growth project: as team lead, I took an 8-person team through 4 sprints in one month and owned the workplan, hypothesis prioritization and final delivery.\nThe diagnosis converged on 5 hypotheses: afternoon-tea and late-night occasion gaps, the trial guest's first visit, developing guests lacking a reason to return, and a transactional rather than relational membership; the workplan was organized around testing and ranking them."
+    "zh": "保單作業效率：原本用平均處理天數，混著等客戶回覆的時間。改成「扣掉等客戶時間的可控時效」，看 P50 與 P90，而不是平均數，結論才看得出真正的瓶頸。",
+    "en": "Policy operations efficiency: the old measure was average processing days, which mixed in time waiting for customers. Switching to controllable cycle time at P50 and P90, instead of the mean, is what made the real bottleneck visible."
    },
    "template": {
-    "zh": "假設導向工作計畫（每列一個假設）\n假設 ｜ 要做的分析 ｜ 資料來源 ｜ 負責人 ｜ 截止 ｜ 狀態（進行中／成立／推翻）\nH1〔…〕 ｜ 〔…〕 ｜ 〔…〕 ｜ 〔…〕 ｜ 〔W1〕 ｜ 〔…〕\n一個月四衝刺（通用骨架）\nW1 問題定義、資料盤點　W2 診斷、驗證假設\nW3 設計並量化解方　W4 故事線、彩排、交付",
-    "en": "Hypothesis-driven workplan (one row per hypothesis)\nHypothesis | Analyses | Data source | Owner | Due | Status (in progress / supported / rejected)\nH1 [...] | [...] | [...] | [...] | [W1] | [...]\nFour sprints in a month (generic skeleton)\nW1 frame the problem, inventory data   W2 diagnose, test hypotheses\nW3 design and quantify solutions   W4 storyline, rehearsal, delivery"
+    "zh": "成功的樣子：……\n量化指標：……（口徑：……；比較期間：……）\n不能變差：……\n待確認：……（負責人：……）",
+    "en": "Success looks like: …\nKPIs: … (definition: …; compared with: …)\nMust not get worse: …\nTBD: … (owner: …)"
    },
    "pitfalls": {
     "zh": [
-     "工作計畫變成待辦清單，看不出每項任務要回答什麼問題",
-     "資料取得等長前置作業太晚啟動，最後一週全擠在一起",
-     "站立會議變成報告大會，卡關議題沒有當場指定負責人"
+     "只用平均數，被少數極端值或等待時間誤導",
+     "沒對齊口徑，最後同一個指標出現兩個數字"
     ],
     "en": [
-     "A workplan that is just a to-do list, with no link to the question each task answers",
-     "Long-lead items like data access start late, and everything piles into the last week",
-     "Stand-ups become status speeches, and blockers leave the room without an owner"
+     "Relying on the mean and being misled by outliers or waiting time",
+     "Not aligning definitions and ending up with two numbers for one metric"
     ]
    },
    "cases": [
-    "laowang"
-   ],
-   "links": [
-    {
-     "t": "flow",
-     "id": "frame"
-    }
-   ]
-  },
-  {
-   "id": "rice",
-   "name": {
-    "zh": "需求排序：RICE",
-    "en": "Prioritization with RICE"
-   },
-   "oneLiner": {
-    "zh": "觸及 × 影響 × 信心 ÷ 投入，把「感覺很重要」變成可以比較的分數。",
-    "en": "Reach × Impact × Confidence ÷ Effort turns \"feels important\" into a score you can compare."
-   },
-   "when": {
-    "zh": [
-     "待辦清單太長，資源只夠做一部分",
-     "各方各有偏好，需要共同的排序語言",
-     "搭配 MoSCoW：先圈出期限內必做（Must），其餘再用 RICE 排序"
-    ],
-    "en": [
-     "The backlog is long and resources cover only part of it",
-     "Stakeholders each push favorites and need a shared ranking language",
-     "Pair with MoSCoW: fence off the deadline-critical Musts, then rank the rest with RICE"
-    ]
-   },
-   "steps": {
-    "zh": [
-     "Reach：固定期間內影響的人數或事件數（如每季使用者）",
-     "Impact：對目標指標的影響，分 3／2／1／0.5／0.25 五級",
-     "Confidence：證據強度 100%／80%／50%；低於 50% 先做驗證",
-     "Effort：所有角色合計的人月；分數＝R × I × C ÷ E",
-     "遇到相依、法規或策略必要性時可覆寫分數，但要寫下理由"
-    ],
-    "en": [
-     "Reach: people or events affected in a fixed period (e.g. users per quarter)",
-     "Impact: effect on the goal metric, scored 3 / 2 / 1 / 0.5 / 0.25",
-     "Confidence: strength of evidence, 100% / 80% / 50%; below 50%, test first",
-     "Effort: person-months across all roles; score = R × I × C ÷ E",
-     "Override the score for dependencies, regulation or strategic must-haves, but write down why"
-    ]
-   },
-   "example": {
-    "zh": "例如：會員 App 有兩個候選功能。\nA 首購後推播：每季 8,000 人 × 影響 1 × 信心 80% ÷ 2 人月＝3,200。\nB 會員等級改版：20,000 × 2 × 50% ÷ 8＝2,500。A 先做；B 信心偏低，先小規模測試再重算。\n本站的模型雷達同樣「先評分、再覆寫」：5 個因子加權排序，再以多樣性規則（每位作者 ≤2、每個任務 ≤3）選出前 12 名。",
-    "en": "Generic example: two candidate features for a member app.\nA, post-first-purchase push: 8,000 users/quarter × impact 1 × 80% ÷ 2 person-months = 3,200.\nB, member-tier redesign: 20,000 × 2 × 50% ÷ 8 = 2,500. Ship A first; B's confidence is low, so run a small test and rescore.\nThis site's model radar works the same way, \"score, then override\": 5 weighted factors rank the models, then diversity rules (max 2 per author, max 3 per task) pick the top 12."
-   },
-   "pitfalls": {
-    "zh": [
-     "Impact 全填 3、Confidence 全填 100%，分數失去鑑別力",
-     "Effort 只算工程，漏掉設計、法遵與營運的時間",
-     "各自評分、標準不一；應在同一場會議用同一把尺校準"
-    ],
-    "en": [
-     "Every Impact is 3 and every Confidence 100%, so scores stop discriminating",
-     "Effort counts only engineering and misses design, compliance and operations time",
-     "People score alone on different scales; calibrate together in one session"
-    ]
-   },
-   "cases": [
-    "site"
-   ],
-   "links": [
-    {
-     "t": "algo",
-     "id": "abtest"
-    }
-   ],
-   "widget": "rice"
-  },
-  {
-   "id": "raid",
-   "name": {
-    "zh": "風險、假設、議題與相依（RAID）",
-    "en": "Risks, Assumptions, Issues & Dependencies (RAID)"
-   },
-   "oneLiner": {
-    "zh": "把可能出錯、正在出錯、視為成立與等待他人的事集中一表，每項都有負責人與預警訊號。",
-    "en": "One log for what might go wrong, what is going wrong, what you assume and what you wait on, each with an owner and a warning signal."
-   },
-   "when": {
-    "zh": [
-     "專案超過兩週，或牽涉三個以上單位",
-     "依賴外部資料、廠商或其他團隊的交付",
-     "每週進度會議需要一份共同的風險清單"
-    ],
-    "en": [
-     "Projects longer than two weeks or spanning three or more teams",
-     "Work that depends on outside data, vendors or other teams",
-     "Weekly status meetings that need one shared risk list"
-    ]
-   },
-   "steps": {
-    "zh": [
-     "分四類記錄：風險（可能發生）、假設（視為成立）、議題（已發生）、相依（等別人）",
-     "風險以機率 × 影響各 1–3 分評分，6 分以上進每週會議",
-     "每項指定一位負責人、應對方式（避免／降低／轉移／接受）與期限",
-     "為高分風險設預警訊號，例如「資料延遲超過 3 天」",
-     "每週更新：假設被推翻就轉成風險或議題，已結案的移入封存"
-    ],
-    "en": [
-     "Log four types: Risks (may happen), Assumptions (treated as true), Issues (happening now), Dependencies (waiting on others)",
-     "Score risks by probability × impact, 1–3 each; a score of 6 or more goes to the weekly meeting",
-     "Give each entry one owner, a response (avoid / reduce / transfer / accept) and a due date",
-     "Set early-warning triggers for high risks, e.g. \"data more than 3 days late\"",
-     "Update weekly: a disproven assumption becomes a risk or issue; closed items move to the archive"
-    ]
-   },
-   "example": {
-    "zh": "例如：一個顧客分群專案。\nR：交易資料欄位定義不一致（機率 3 × 影響 2＝6），負責人為資料工程，預警訊號是抽樣比對誤差超過 2%。\nA：會員 ID 可跨通路串接（第 1 週驗證）。\nI：POS 匯出權限尚未開通。D：行銷部門的名單系統需先完成升級。",
-    "en": "Generic example: a customer segmentation project.\nR: inconsistent field definitions in transaction data (probability 3 × impact 2 = 6); owner: data engineering; trigger: sample reconciliation error above 2%.\nA: member IDs can be joined across channels (verify in week 1).\nI: POS export access not yet granted. D: marketing's list system must be upgraded first."
-   },
-   "template": {
-    "zh": "RAID 紀錄表欄位\n編號 ｜ 類型（R/A/I/D） ｜ 描述 ｜ 機率（1–3） ｜ 影響（1–3） ｜ 分數 ｜ 負責人 ｜ 應對方式 ｜ 預警訊號 ｜ 期限 ｜ 狀態 ｜ 最後更新",
-    "en": "RAID log columns\nID | Type (R/A/I/D) | Description | Probability (1–3) | Impact (1–3) | Score | Owner | Response | Early-warning trigger | Due | Status | Last updated"
-   },
-   "pitfalls": {
-    "zh": [
-     "負責人寫「團隊」，等於沒有人負責",
-     "只記風險不記假設，假設被推翻時沒人發現",
-     "紀錄表只在啟動會用過一次，之後從不更新"
-    ],
-    "en": [
-     "Owner listed as \"the team\", which means nobody",
-     "Logging risks but not assumptions, so no one notices when an assumption breaks",
-     "The log is used once at kickoff and never updated"
-    ]
-   },
-   "cases": [],
-   "links": [
-    {
-     "t": "flow",
-     "id": "data"
-    }
-   ]
-  },
-  {
-   "id": "measure",
-   "name": {
-    "zh": "成效衡量與回顧",
-    "en": "Measuring Impact & Retrospectives"
-   },
-   "oneLiner": {
-    "zh": "用領先指標及早調整、用落後指標驗收成果，並分清新增需求還是只是移轉。",
-    "en": "Steer with leading indicators, judge with lagging ones, and separate genuinely new demand from demand that merely shifted."
-   },
-   "when": {
-    "zh": [
-     "試點結束或上線後，要判斷值不值得擴大",
-     "成效需要向 sponsor 或董事會交代",
-     "每個衝刺或階段結束，要留下可複用的教訓"
-    ],
-    "en": [
-     "After a pilot or launch, to decide whether to scale",
-     "When results must be reported to a sponsor or board",
-     "At the end of each sprint or stage, to capture reusable lessons"
-    ]
-   },
-   "steps": {
-    "zh": [
-     "配對指標：每個落後指標（營收、留存）配 1–2 個領先指標（預約、試用）",
-     "設對照組或基準期，衡量增量而非總量",
-     "多個指標同時成立才算新增：目標指標上升，且護欄指標未下滑",
-     "上線後固定頻率追蹤，偏離預期就記入 RAID",
-     "回顧固定三問：哪些有效、哪些無效、下次具體改什麼（附負責人）"
-    ],
-    "en": [
-     "Pair metrics: each lagging metric (revenue, retention) gets 1–2 leading ones (bookings, trials)",
-     "Use a control group or baseline period to measure increments, not totals",
-     "Count it as new only if several indicators hold at once: the target rises and guardrails do not fall",
-     "Track on a fixed cadence after launch; log deviations in the RAID",
-     "Run every retro on three questions: what worked, what didn't, what we change next (with an owner)"
-    ]
-   },
-   "example": {
-    "zh": "撈王提案的衡量設計：新場景帶來的營收，可能只是把晚餐客人移到下午。因此要多個指標同時成立才算新增需求，例如實驗組的 60 天回訪率高於對照組，且晚餐來客數沒有被侵蝕。\n若離峰營收上升但晚餐同步下滑，就應視為需求移轉，而不是成長。",
-    "en": "In the Laowang proposal, revenue from a new occasion might simply move dinner guests to the afternoon. So several indicators had to hold at once to count as new demand, e.g. a higher 60-day repeat rate in treatment than in control, with no cannibalization of dinner traffic.\nIf off-peak revenue rises while dinner falls, that is shifted demand, not growth."
-   },
-   "pitfalls": {
-    "zh": [
-     "只看總量成長，把季節性或需求移轉誤當成專案成效",
-     "只有落後指標，等結果出來已來不及調整",
-     "回顧變成檢討大會，沒有具體行動與負責人"
-    ],
-    "en": [
-     "Counting total growth and mistaking seasonality or shifted demand for impact",
-     "Only lagging metrics, so by the time results arrive it is too late to steer",
-     "Retros turn into blame sessions with no concrete actions or owners"
-    ]
-   },
-   "cases": [
+    "opsx",
+    "cardif",
     "laowang"
    ],
    "links": [
     {
      "t": "algo",
-     "id": "abtest"
-    },
-    {
-     "t": "algo",
-     "id": "did"
-    },
-    {
-     "t": "flow",
-     "id": "deploy"
+     "id": "ttest"
     }
    ]
+  },
+  {
+   "id": "scope",
+   "name": {
+    "zh": "範圍：在哪裡解？",
+    "en": "Scope: where may we solve it?"
+   },
+   "oneLiner": {
+    "zh": "明確寫下哪些主題、部門、產品、地區與手段在範圍內、哪些在外，並問清楚每個排除的原因。",
+    "en": "Write down which topics, teams, products, regions and levers are in or out, and ask why each one is excluded."
+   },
+   "when": {
+    "zh": [
+     "題目很大，怕做不完",
+     "有人不斷加需求",
+     "想先做出一個看得到的小成果"
+    ],
+    "en": [
+     "The problem is large and might never finish",
+     "Requests keep getting added",
+     "You want a visible early win"
+    ]
+   },
+   "steps": {
+    "zh": [
+     "列出範圍內與範圍外",
+     "每一個排除都問「為什麼不行」，有些只是沒人問過",
+     "先選一個小戰場打贏，累積信任，再擴大範圍",
+     "新需求進來時，先對照範圍再決定要不要接"
+    ],
+    "en": [
+     "List what is in and what is out",
+     "Ask why for every exclusion; some were simply never questioned",
+     "Win a small battlefield first to build trust, then widen the scope",
+     "Check every new request against the scope before accepting it"
+    ]
+   },
+   "example": {
+    "zh": "行銷模型修正：範圍只限「訓練資料去重」，特徵、模型與輸出欄位都不動，現有模型檔照常使用。範圍小，才能在約三週內走完修正、測試與 UAT。",
+    "en": "Marketing model fix: the scope was de-duplicating training data only; features, model and output columns stayed unchanged and the existing model file kept working. Keeping it small is what let the fix, testing and UAT finish in about three weeks."
+   },
+   "template": {
+    "zh": "範圍內：……\n範圍外：……（原因：……）\n先打的小戰場：……\n之後可能擴大到：……",
+    "en": "In scope: …\nOut of scope: … (because: …)\nFirst small battlefield: …\nMay widen to: …"
+   },
+   "pitfalls": {
+    "zh": [
+     "範圍沒寫下來，需求越做越大",
+     "把排除當成理所當然，錯過其實可以做的方向"
+    ],
+    "en": [
+     "Never writing the scope down and watching it grow",
+     "Treating exclusions as given and missing options that were actually open"
+    ]
+   },
+   "cases": [
+    "mlops",
+    "opsx",
+    "cardif",
+    "esun"
+   ],
+   "links": []
+  },
+  {
+   "id": "constraints",
+   "name": {
+    "zh": "限制：用什麼資源解？",
+    "en": "Constraints: with what resources?"
+   },
+   "oneLiner": {
+    "zh": "人力、預算、最後期限，加上「快、好、便宜只能選兩個」的優先順序，用它排工作順序與時程。",
+    "en": "People, budget and hard deadline, plus the priority among fast, good and cheap, used to order the work and the timeline."
+   },
+   "when": {
+    "zh": [
+     "時間或人力很緊",
+     "要排多條工作線的先後順序",
+     "要判斷一個決定值得花多少時間"
+    ],
+    "en": [
+     "Time or people are tight",
+     "Several workstreams need ordering",
+     "You need to judge how much time a decision deserves"
+    ]
+   },
+   "steps": {
+    "zh": [
+     "列出人力、預算與絕對期限",
+     "問清楚優先順序：快又好就貴、快又便宜就粗、好又便宜就慢",
+     "照優先順序排工作線，畫成時程表（甘特圖：每列一項工作、橫軸是時間）",
+     "依決策大小決定投入：大決定錯了可能賠上約 9 個月（3 個月執行、3 個月評估、3 個月回頭），小決定就快速決定"
+    ],
+    "en": [
+     "List people, budget and the hard deadline",
+     "Get the priority: fast and good is expensive, fast and cheap is rough, good and cheap is slow",
+     "Order the workstreams by that priority and lay them out on a timeline (a Gantt chart: one row per task, time across)",
+     "Size the effort to the stakes: a wrong big decision can cost about nine months (three to execute, three to evaluate, three to reverse), while small ones should be made fast"
+    ]
+   },
+   "example": {
+    "zh": "撈王專案：8 個人、一個月。我用 4 個衝刺排工作計畫，依假說的重要性排優先順序，確保在期限內交付完整策略。",
+    "en": "Laowang: eight people, one month. I planned the work in four sprints and ordered it by hypothesis priority so the full strategy shipped on time."
+   },
+   "template": {
+    "zh": "人力：……\n預算：……\n最後期限：……\n優先順序：快／好／便宜 → ……\n時程：第 1 週……、第 2 週……",
+    "en": "People: …\nBudget: …\nDeadline: …\nPriority among fast, good, cheap: …\nTimeline: week 1 …, week 2 …"
+   },
+   "pitfalls": {
+    "zh": [
+     "三個都要，結果三個都做不好",
+     "小決定花太多時間，大決定反而太快"
+    ],
+    "en": [
+     "Wanting all three and doing none of them well",
+     "Spending too long on small decisions and too little on big ones"
+    ]
+   },
+   "cases": [
+    "laowang",
+    "mlops",
+    "opsx",
+    "vcs"
+   ],
+   "links": []
+  },
+  {
+   "id": "sources",
+   "name": {
+    "zh": "資訊來源：該問誰、看什麼？",
+    "en": "Key sources of insight: whom to ask, what to read"
+   },
+   "oneLiner": {
+    "zh": "先自己查過、帶著初步想法再去問人；再用付費資料、內部資料與專家，並交叉比對。",
+    "en": "Do your own baseline research first and bring initial thoughts; then use paid databases, internal data and experts, and triangulate."
+   },
+   "when": {
+    "zh": [
+     "進入陌生的產業或題目",
+     "要找內部資料或專家",
+     "不同來源的說法互相矛盾"
+    ],
+    "en": [
+     "Entering an unfamiliar industry or topic",
+     "You need internal data or experts",
+     "Sources contradict each other"
+    ]
+   },
+   "steps": {
+    "zh": [
+     "基本功：先用搜尋與 AI 工具查過，帶著初步想法再問人",
+     "話術：「要解這題，你建議我先跟誰聊、看哪些資料？」",
+     "再往下找：付費資料庫、公司內部資料、專家",
+     "專家意見會受個人經驗影響、也可能過時：多問幾位、交叉比對",
+     "分清楚產業裡不太變的規律，和變化很快的趨勢"
+    ],
+    "en": [
+     "Baseline first: search and AI tools, then go to people with initial thoughts",
+     "Script: \"To solve this, whom should I talk to first and what should I read?\"",
+     "Go deeper: paid databases, internal data, experts",
+     "Expert views are shaped by personal history and can be dated: ask several and triangulate",
+     "Separate stable industry patterns from fast-moving trends"
+    ]
+   },
+   "example": {
+    "zh": "保單作業效率：先拿到系統規格書，弄懂每個時間欄位的意思，再寫 SQL；暑期客群分析則是先做同業研究，再進公司資料庫撈數。",
+    "en": "Policy operations efficiency: I got the system spec first to understand every timestamp before writing SQL; the summer segmentation work started with a competitor review before querying the company database."
+   },
+   "template": {
+    "zh": "我已經查過：……（初步想法：……）\n內部資料：……\n要請教的人：……\n要交叉比對的說法：……",
+    "en": "Already checked: … (initial view: …)\nInternal data: …\nPeople to ask: …\nClaims to cross-check: …"
+   },
+   "pitfalls": {
+    "zh": [
+     "什麼都沒查就去問人，浪費對方時間",
+     "只聽一位專家，把個人經驗當成通則"
+    ],
+    "en": [
+     "Asking people before doing any homework",
+     "Relying on one expert and treating personal experience as a rule"
+    ]
+   },
+   "cases": [
+    "opsx",
+    "cardif",
+    "citi"
+   ],
+   "links": []
   }
  ]
 }

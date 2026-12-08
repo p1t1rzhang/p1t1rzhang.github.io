@@ -28,7 +28,7 @@
 ## Playbooks / 方法論
 - [Consulting Toolkit｜管顧思維](https://p1t1rzhang.github.io/methods/consulting/): Hypothesis first, then evidence: turn fuzzy problems into testable, quantified decisions.
 - [Data Analytics & Science｜數據分析與資料科學](https://p1t1rzhang.github.io/methods/data/): Turn business questions into testable hypotheses, then answer them with rigorous, actionable statistics.
-- [Project Management｜專案管理](https://p1t1rzhang.github.io/methods/pm/): Turn fuzzy goals into shippable plans: clear scope, steady cadence, visible risk.
+- [Problem Framing & Delivery｜問題定義與推動](https://p1t1rzhang.github.io/methods/pm/): Define the problem right, then drive it: one problem statement worksheet to pin down deciders, success criteria, scope and constraints.
 
 ## FAQ
 - **Who is Fang-I (Pete) Zhang?** Fang-I (Pete) Zhang: MS candidate, National Taiwan University · Digital & Data Intern, BNP Paribas Cardif TCB Life. Research: Applied machine learning, applied econometrics, causal inference, financial risk models. I turn ambiguous business questions into testable hypotheses, then answer them with data.

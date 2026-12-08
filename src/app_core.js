@@ -43,7 +43,7 @@ zh: {
   approachTitle:"我怎麼做", findTitle:"關鍵發現", recoTitle:"建議", impactTitle:"成果", reflectTitle:"如果重做一次", reflectHint:"我會怎麼做得更嚴謹",
   myRole:"我的角色", methodsUsed:"用到的方法", playbookLinks:"對應方法論", skillsUsed:"技能", prevCase:"← 上一個案例", nextCase:"下一個案例 →", backWork:"作品案例",
   /* 方法論 */
-  methEyebrow:"Playbooks", methTitle:"我做事的方法", methLede:"三條職能線，各自對應一種工作：管顧思維對應策略顧問、數據分析與資料科學對應數據分析師、專案管理對應 PM。每一張卡都是我真的在用的做法，並連到我用過它的案例。",
+  methEyebrow:"Playbooks", methTitle:"我做事的方法", methLede:"三條職能線，各自對應一種工作：管顧思維對應策略顧問、數據分析與資料科學對應數據分析師、問題定義與推動對應 PM（用麥肯錫的問題陳述表）。每一張卡都是我真的在用的做法，並連到我用過它的案例。",
   principles:"三個原則", when:"什麼時候用", steps:"怎麼做", example:"範例", template:"範本", pitfalls:"常見錯誤", usedIn:"我用在", kbLinks:"延伸到知識庫",
   openWorkflow:"打開完整的分析流程頁 →", trackCases:"看這條線的案例", trackResume:"索取對應版本的履歷",
   /* 小工具 */
@@ -151,7 +151,7 @@ en: {
   hypTitle:"Hypothesis tests", hypHint:"One-sample t-tests, H₀: mean = 3 (neutral), one-tailed",
   approachTitle:"What I did", findTitle:"Key findings", recoTitle:"Recommendations", impactTitle:"Outcome", reflectTitle:"What I'd do differently", reflectHint:"How I would make it more rigorous",
   myRole:"My role", methodsUsed:"Methods used", playbookLinks:"Related playbooks", skillsUsed:"Skills", prevCase:"← Previous case", nextCase:"Next case →", backWork:"Case studies",
-  methEyebrow:"Playbooks", methTitle:"How I work", methLede:"Three tracks, one per role: the consulting toolkit for strategy consulting, data analytics & science for analyst roles, and project management for PM roles. Every card is something I actually use, linked to the cases where I used it.",
+  methEyebrow:"Playbooks", methTitle:"How I work", methLede:"Three tracks, one per role: the consulting toolkit for strategy consulting, data analytics & science for analyst roles, and problem framing & delivery (McKinsey's problem statement worksheet) for PM roles. Every card is something I actually use, linked to the cases where I used it.",
   principles:"Three principles", when:"When to use it", steps:"How to do it", example:"Example", template:"Template", pitfalls:"Common mistakes", usedIn:"Used in", kbLinks:"In the knowledge base",
   openWorkflow:"Open the full analytics workflow →", trackCases:"See cases for this track", trackResume:"Request the matching résumé",
   wTry:"Try it", wSizingT:"Market-sizing calculator (funnel × 3 scenarios)", wSizingS:"Change the inputs: which assumption drives the gap between scenarios?",
