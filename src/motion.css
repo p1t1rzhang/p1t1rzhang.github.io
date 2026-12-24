@@ -1,0 +1,182 @@
+/* ═════════════════════════ 動態細節（motion.css） ═════════════════════════
+   全站互動的小動畫集中在這個檔案（JS 在 app_motion.js），兩個檔案由 build.py 一起打包。
+   原則：顏色只用 :root 變數；時間 150–450ms；滑過效果只在有滑鼠的裝置；
+   系統開了「減少動態效果」時，styles.css 最後一行會把動畫全部關掉，這裡的終點狀態都不依賴動畫。 */
+:root{--mo-out:cubic-bezier(.22,1,.36,1);--mo-spring:cubic-bezier(.34,1.56,.64,1);--mo-drawer:cubic-bezier(.32,.72,0,1)}
+
+/* ── 19 看更多：箭頭往右滑、底線長出來 ── */
+.go,.link-btn{display:inline-flex;align-items:center;gap:.3em}
+.arr{display:inline-block;transition:transform .32s var(--mo-out)}
+.cc-foot .go,.tile .go,.link-btn{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .35s var(--mo-out),color .2s}
+.link-btn:hover{text-decoration:none}
+@media (hover:hover){
+  .case-card:hover .arr,.tile:hover .arr,.link-btn:hover .arr{transform:translateX(5px)}
+  .case-card:hover .go,.tile:hover .go,.link-btn:hover{background-size:100% 1.5px}
+}
+
+/* ── 1 作品卡片 3D 傾斜（只在電腦版，最多 3°）＋跟著游標的反光 ── */
+.case-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.28),transparent 55%)}
+:root[data-theme="dark"] .case-card::after{background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),transparent 55%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .case-card::after{background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),transparent 55%)}}
+.case-card.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);transition:transform .12s linear,border-color .18s,box-shadow .18s}
+.case-card.tilt::after{opacity:1}
+
+/* ── 6 圖示切換：月亮↔太陽、選單 ≡↔✕ ── */
+#themeBtn{display:grid;place-items:center}
+#themeBtn .ti{grid-area:1/1;transition:transform .5s var(--mo-spring),opacity .25s ease}
+#themeBtn .ti-sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+:root[data-theme="dark"] #themeBtn .ti-sun{opacity:1;transform:none}
+:root[data-theme="dark"] #themeBtn .ti-moon{opacity:0;transform:rotate(90deg) scale(.4)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #themeBtn .ti-sun{opacity:1;transform:none}
+  :root:not([data-theme="light"]) #themeBtn .ti-moon{opacity:0;transform:rotate(90deg) scale(.4)}
+}
+.menu-btn .mb-ic path{transform-box:view-box;transform-origin:12px 12px;transition:transform .38s var(--mo-out)}
+.menu-btn[aria-expanded="true"] .l1{transform:rotate(45deg) translateY(4px)}
+.menu-btn[aria-expanded="true"] .l2{transform:rotate(-45deg) translateY(-4px)}
+/* 手機選單項目依序滑入 */
+.mmenu nav button,.mmenu .mm-accent{opacity:0;transform:translateY(16px);transition:opacity .3s ease,transform .5s var(--mo-out)}
+.mmenu.open nav button,.mmenu.open .mm-accent{opacity:1;transform:none}
+.mmenu.open nav button:nth-child(2){transition-delay:.04s}
+.mmenu.open nav button:nth-child(3){transition-delay:.08s}
+.mmenu.open nav button:nth-child(4){transition-delay:.12s}
+.mmenu.open nav button:nth-child(5){transition-delay:.16s}
+.mmenu.open .mm-accent{transition-delay:.22s}
+/* 換主題或配色時，顏色用淡入淡出換過去（只在按下的那一刻加上） */
+.theme-anim,.theme-anim *:not(.ti):not(canvas){transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease,stroke .4s ease,box-shadow .4s ease!important}
+
+/* ── 3 中英切換：內容淡出再淡入，語言鈕的「中／EN」像翻牌一樣換位 ── */
+#main{transition:opacity .16s ease}
+.hdr .topnav,#footer{transition:opacity .16s ease,filter .16s ease}
+html.lx-out #main{opacity:0}
+html.lx-out .hdr .topnav,html.lx-out #footer{opacity:0;filter:blur(4px)}
+html.lx-in #main{animation:lxIn .38s var(--mo-out) both}
+html.lx-in .hdr .topnav,html.lx-in #footer{animation:lxBlur .38s var(--mo-out) both}
+@keyframes lxIn{from{opacity:0}to{opacity:1}}
+@keyframes lxBlur{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+.lang-btn span{display:inline-block}
+.lang-btn.lx .on{animation:lxSlot .45s var(--mo-spring) both}
+.lang-btn.lx .off{animation:lxSlot .45s var(--mo-spring) .06s both}
+@keyframes lxSlot{from{opacity:0;transform:translateY(75%);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+
+/* ── 16 配色選單：從按鈕本身長出來（不是直接彈出） ── */
+.accent-pop{display:block!important;visibility:hidden;opacity:0;pointer-events:none;
+  clip-path:inset(4px 4px calc(100% - 40px) calc(100% - 44px) round 20px);
+  transition:clip-path .42s var(--mo-drawer),opacity .2s ease .1s,visibility 0s linear .42s}
+[data-style="ez"] .accent-pop{clip-path:inset(calc(100% - 40px) 4px 4px calc(100% - 44px) round 20px)}
+.accent-pop.open,[data-style="ez"] .accent-pop.open{visibility:visible;opacity:1;pointer-events:auto;clip-path:inset(0 round 20px);
+  transition:clip-path .42s var(--mo-drawer),opacity .12s ease,visibility 0s}
+.accent-pop>*{opacity:0;transform:translateY(8px);transition:opacity .16s ease,transform .32s var(--mo-out)}
+.accent-pop.open>*{opacity:1;transform:none}
+.accent-pop.open>:nth-child(2){transition-delay:.05s}
+.accent-pop.open>:nth-child(3){transition-delay:.08s}
+.accent-pop.open>:nth-child(4){transition-delay:.11s}
+.accent-pop.open>:nth-child(5){transition-delay:.14s}
+.accent-pop.open>:nth-child(6){transition-delay:.17s}
+#accentBtn .swatch{transition:transform .45s var(--mo-spring)}
+#accentBtn[aria-expanded="true"] .swatch{transform:rotate(180deg) scale(.88)}
+
+/* ── 17 通知：從下方彈入、收起時往下淡出 ── */
+.toast{display:flex;align-items:center;gap:10px;opacity:0;transform:translate(-50%,18px) scale(.94);transition:transform .45s var(--mo-spring),opacity .22s ease}
+.toast.in{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast.out{opacity:0;transform:translate(-50%,10px) scale(.97);transition:transform .28s ease,opacity .2s ease}
+.toast-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast-ic circle{opacity:.4}
+.toast-ic path{stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .4s var(--mo-out) .2s}
+.toast.in .toast-ic path,.toast.out .toast-ic path{stroke-dashoffset:0}
+
+/* ── 7 複製 Email：圖示從「複製」變成打勾，文字翻成「已複製」 ── */
+.copy-mail .cm-ic{display:grid;width:16px;height:16px;flex:none}
+.copy-mail .cm-ic svg{grid-area:1/1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--mo-spring),opacity .2s ease}
+.copy-mail .i-ok{opacity:0;transform:scale(.4)}
+.copy-mail .i-ok path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .35s var(--mo-out) .12s}
+.copy-mail.done .i-copy{opacity:0;transform:scale(.4) rotate(-25deg)}
+.copy-mail.done .i-ok{opacity:1;transform:none}
+.copy-mail.done .i-ok path{stroke-dashoffset:0}
+.copy-mail .cm-t{display:inline-grid;justify-items:start}
+.copy-mail .cm-t>span{grid-area:1/1;transition:transform .32s var(--mo-out),opacity .2s ease,filter .2s ease}
+.copy-mail .cm-t .b{opacity:0;transform:translateY(70%);filter:blur(3px)}
+.copy-mail.done .cm-t .a{opacity:0;transform:translateY(-70%);filter:blur(3px)}
+.copy-mail.done .cm-t .b{opacity:1;transform:none;filter:none}
+
+/* ── 9 簡報範例：一疊投影片，滑過時散開 ── */
+.stack-box .slide-stack{position:relative;display:block;width:100%;aspect-ratio:16/10.5;border:0;background:none;padding:0;margin:4px 0 2px;cursor:pointer;border-radius:12px}
+.slide-stack img{position:absolute;left:15%;top:7%;width:70%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface-2);transition:transform .55s var(--mo-spring),box-shadow .3s ease}
+.slide-stack .k0{z-index:3}
+.slide-stack .k1{z-index:2;transform:rotate(-5deg) translate(-5%,3%)}
+.slide-stack .k2{z-index:1;transform:rotate(5deg) translate(5%,5%)}
+@media (hover:hover){
+  .slide-stack:hover .k0{transform:translateY(-5%) scale(1.04);box-shadow:var(--shadow-lg)}
+  .slide-stack:hover .k1{transform:rotate(-9deg) translate(-19%,4%)}
+  .slide-stack:hover .k2{transform:rotate(9deg) translate(19%,6%)}
+}
+.slide-stack:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.slide-stack:focus-visible .k1{transform:rotate(-9deg) translate(-19%,4%)}
+.slide-stack:focus-visible .k2{transform:rotate(9deg) translate(19%,6%)}
+.stack-n{margin:0;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ── 13 標題浮現：逐字（英文逐詞）從模糊浮上來 ── */
+.rv-t{display:inline-block;animation:rvUp .65s var(--mo-out) both;animation-delay:calc(var(--d) * 24ms)}
+.ez-l1 .rv-t{animation-duration:.9s;animation-delay:calc(var(--d) * 60ms + 120ms)}
+.ez-l2 .rv-t{animation-duration:.9s;animation-delay:calc(var(--d) * 50ms + 420ms)}
+@keyframes rvUp{from{opacity:0;transform:translateY(.4em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+/* ── 20 問題陳述表自我檢查：打勾 ── */
+.ws-list{display:flex;flex-direction:column;gap:6px;margin:4px 0 14px}
+.wck{position:relative;display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+.wck:hover{border-color:var(--pink-3)}
+.wck input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.wck .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;margin-top:1px;background:var(--surface);transition:background-color .2s ease,border-color .2s ease}
+.wck .box svg{width:15px;height:15px;fill:none;stroke:var(--on-brand);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wck .box path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .3s var(--mo-out) .06s}
+.wck.on{background:var(--pink-2);border-color:var(--pink-3)}
+.wck.on .box{background:var(--brand);border-color:var(--brand);animation:ckPop .42s var(--mo-spring)}
+.wck.on .box path{stroke-dashoffset:0}
+.wck input:focus-visible+.box{outline:2px solid var(--brand);outline-offset:2px}
+.wck .lbl b{display:block;font-size:14px;color:var(--ink);transition:color .2s ease}
+.wck .lbl small{display:block;font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.wck.on .lbl b{color:var(--brand-text)}
+.ws-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ws-bar{flex:1;min-width:120px;height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.ws-bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:inherit;transition:width .45s var(--mo-out)}
+.ws-st{display:inline-block;font-size:13px;font-weight:650;color:var(--muted)}
+.ws-st.done{color:var(--brand-text)}
+.ws-st.pop{animation:ckPop .5s var(--mo-spring)}
+@keyframes ckPop{0%{transform:scale(.82)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* ── 12 雷達骨架：資料載入前先放形狀，載入後淡入 ── */
+.sk{display:block;border-radius:7px;margin:6px 0;background:linear-gradient(100deg,var(--surface-3) 30%,color-mix(in srgb,var(--surface-3) 35%,var(--surface)) 50%,var(--surface-3) 70%);background-size:250% 100%;animation:skSh 1.4s ease-in-out infinite}
+@keyframes skSh{from{background-position:100% 0}to{background-position:0 0}}
+.sk-row{display:flex;align-items:center;gap:14px}
+.sk-dist{margin-top:14px;padding:18px}
+.sk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.sk-card{padding:18px}
+.sk-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.sk-ring{width:52px;height:52px;border-radius:50%;flex:none;margin:0}
+#radarBody.sk-in>*{animation:skIn .5s var(--mo-out) both}
+#radarBody.sk-in>:nth-child(2){animation-delay:.06s}
+#radarBody.sk-in>:nth-child(3){animation-delay:.12s}
+#radarBody.sk-in>:nth-child(n+4){animation-delay:.18s}
+@keyframes skIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── 2 雷達數字：從 0 跳到實際值 ── */
+.stat .v.np{animation:npIn .5s var(--mo-spring) both}
+@keyframes npIn{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+
+/* ── 按鈕手感：小按鈕滑過微放大、大按鈕微浮起；按下去一律往內縮一點（手機也有回饋） ── */
+:is(.seg button,.subnav button,.icon-btn,.search-btn,.lang-btn,.mm-swb,button.chip,.d-close,.slide-lb-x,.to-top,.topnav button,.btn,.track-tab,.r3){
+  transition:transform .3s var(--mo-spring),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .25s ease,opacity .25s ease}
+.to-top svg{transition:transform .3s var(--mo-spring)}
+@media (hover:hover){
+  :is(.seg button,.subnav button,.icon-btn,.search-btn,.lang-btn,button.chip,.d-close,.slide-lb-x):hover{transform:scale(1.06)}
+  .topnav button:hover{transform:scale(1.05)}
+  .mm-swb:hover{transform:scale(1.1)}
+  .to-top.show:hover{transform:scale(1.08)}
+  .to-top:hover svg{transform:translateY(-2px)}
+  :is(.btn,.track-tab,.r3):hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--brand) 55%,transparent)}
+}
+:is(.seg button,.subnav button,.icon-btn,.search-btn,.lang-btn,button.chip,.d-close,.slide-lb-x,.topnav button,.mm-swb):active{transform:scale(.94);transition-duration:.08s}
+.to-top.show:active{transform:scale(.92);transition-duration:.08s}
+:is(.btn,.track-tab,.r3):active{transform:translateY(0) scale(.97);box-shadow:none;transition-duration:.08s}
+:is(.case-card,.tile,.wck,.slide-stack):active{transform:scale(.985);transition-duration:.08s}

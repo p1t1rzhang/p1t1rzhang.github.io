@@ -10,19 +10,21 @@ const asList = v => { const x = tx(v); return Array.isArray(x) ? x : (x ? [x] : 
 const trackName = id => TRACK[id] ? tx(TRACK[id].name) : id;
 const roleName = id => { const r = PROFILE.roles.find(x => x.id === id); return r ? tx(r.name) : id; };
 const pbItem = ref => { const [tr, it] = String(ref).split("/"); const T = TRACK[tr]; const I = T && T.items.find(x => x.id === it); return I ? {tr, it, T, I} : null; };
+/* 「看更多 →」：箭頭獨立成一個元素，滑過卡片時往右滑 */
+const arrowed = str => esc(str).replace(/\s*→\s*$/, '<span class="arr" aria-hidden="true">→</span>');
 const tkTags = tracks => `<span class="tk">${(tracks || []).map(x => `<i>${esc(roleName(x).split(/[／/]/)[0])}</i>`).join("")}</span>`;
 function caseCard(c){
   return `<button class="case-card" data-case="${c.id}">
     <div class="cc-meta"><span class="cc-when"><span>${esc(tx(c.type))}</span><span class="cc-per">${esc(c.period)}</span></span><span class="cc-res">${esc(tx(c.result))}</span></div>
     <h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.summary))}</p>
     <div class="cc-metrics">${(c.metrics || []).slice(0,3).map(m => `<div><b>${esc(m.v)}</b><span>${esc(tx(m.k))}</span></div>`).join("")}</div>
-    <div class="cc-foot">${tkTags(c.tracks)}<span class="go">${t("readCase")}</span></div></button>`;
+    <div class="cc-foot">${tkTags(c.tracks)}<span class="go">${arrowed(t("readCase"))}</span></div></button>`;
 }
 const contactLinks = (cls="") => P.contact.map(c => c.href ? `<a class="${cls}" href="${esc(c.href)}" ${/^https?:/.test(c.href) ? 'target="_blank" rel="noopener noreferrer"' : ""}>${ic(c.id === "email" ? "mail" : c.id, 15)}${esc(c.label)}</a>` : "").join("");
 
 function learnTiles(){
   const tiles = [["radar","radar","tRadar","tRadarD"],["taxonomy","tree","tML","tMLD"],["stats","stats","tStat","tStatD"],["workflow","flow","tFlow","tFlowD"],["quiz","quiz","tQuiz","tQuizD"],["method","doc","tCrit","tCritD"]];
-  return `<div class="tile-grid">${tiles.map(([v, i, a, b]) => `<button class="tile" data-view="${v}"><span class="ic">${ic(i, 22)}</span><h3>${esc(t(a))}</h3><p>${esc(t(b, {n: v === "taxonomy" ? LEAVES_BY.ml.length : LEAVES_BY.stat.length}))}</p><span class="go">${t("go")}</span></button>`).join("")}</div>`;
+  return `<div class="tile-grid">${tiles.map(([v, i, a, b]) => `<button class="tile" data-view="${v}"><span class="ic">${ic(i, 22)}</span><h3>${esc(t(a))}</h3><p>${esc(t(b, {n: v === "taxonomy" ? LEAVES_BY.ml.length : LEAVES_BY.stat.length}))}</p><span class="go">${arrowed(t("go"))}</span></button>`).join("")}</div>`;
 }
 
 /* ═════════════════════════ 作品案例 ═════════════════════════ */
@@ -133,6 +135,27 @@ function normInv(p){   // Acklam：標準常態分布反函數
   const q=p-.5, r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
 }
 const WIDGETS = {
+  /* 問題陳述表自我檢查：七格逐一打勾（只存在這次瀏覽，不存任何資料） */
+  wscheck(w){
+    const items = t("wsItems"), on = w._on || (w._on = new Set());
+    const draw = () => {
+      const left = items.length - on.size;
+      w.innerHTML = `<h5>${ic("check", 16)}${t("wsT")}</h5><p class="wsub">${t("wsS")}</p>
+        <div class="ws-list">${items.map((x, i) => { const [h, d] = x.split(/\s*[｜|]\s*/); return `<label class="wck${on.has(i) ? " on" : ""}"><input type="checkbox" data-ws="${i}"${on.has(i) ? " checked" : ""}><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="lbl"><b>${esc(h)}</b><small>${esc(d || "")}</small></span></label>`; }).join("")}</div>
+        <div class="ws-foot"><div class="ws-bar"><i style="width:${(on.size / items.length * 100).toFixed(1)}%"></i></div><span class="ws-st${left ? "" : " done"}">${left ? t("wsLeft", {n: left}) : t("wsDone")}</span><button class="link-btn ws-reset" type="button"${on.size ? "" : " hidden"}>${t("wsReset")}</button></div>`;
+    };
+    draw();
+    w.onchange = e => { const c = e.target.closest("[data-ws]"); if (!c) return; const i = +c.dataset.ws;
+      c.checked ? on.add(i) : on.delete(i);
+      c.closest(".wck").classList.toggle("on", c.checked);
+      const left = items.length - on.size, st = $(".ws-st", w);
+      $(".ws-bar i", w).style.width = (on.size / items.length * 100).toFixed(1) + "%";
+      st.textContent = left ? t("wsLeft", {n: left}) : t("wsDone"); st.classList.toggle("done", !left);
+      if (!left){ st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop"); }
+      $(".ws-reset", w).hidden = !on.size;
+    };
+    w.onclick = e => { if (e.target.closest(".ws-reset")){ on.clear(); draw(); } };
+  },
   sizing(w){
     w.innerHTML = `<h5>${ic("chart", 16)}${t("wSizingT")}</h5><p class="wsub">${t("wSizingS")}</p>
       <div class="w-grid">${fld("pop", t("wPop"), 500000, 1000)}${fld("reach", t("wReach"), 40, 1)}${fld("conv", t("wConv"), 2.5, .1)}${fld("val", t("wValue"), 12000, 500)}${fld("lo", t("wLow"), .6, .1)}${fld("hi", t("wHigh"), 1.6, .1)}</div>
@@ -247,7 +270,7 @@ $("#quizBody").addEventListener("click", e => {
 /* ═════════════════════════ 關於我 ═════════════════════════ */
 function tlItem(e, extra=""){
   return `<div class="card tl-item"><div class="tl-top"><div><div class="tl-org">${esc(tx(e.org || e.school))}</div><div class="tl-role">${esc(tx(e.role || e.degree))}</div></div><div class="tl-per">${esc(tx(e.period))}</div></div>
-    ${e.bullets ? list(tx(e.bullets)) : ""}${e.note && tx(e.note) ? `<div class="tl-note">${esc(tx(e.note))}</div>` : ""}${e.case ? `<div style="margin-top:10px"><button class="link-btn" data-case="${e.case}">${t("seeCase")}</button></div>` : ""}${extra}</div>`;
+    ${e.bullets ? list(tx(e.bullets)) : ""}${e.note && tx(e.note) ? `<div class="tl-note">${esc(tx(e.note))}</div>` : ""}${e.case ? `<div style="margin-top:10px"><button class="link-btn" data-case="${e.case}">${arrowed(t("seeCase"))}</button></div>` : ""}${extra}</div>`;
 }
 function renderAbout(){
   $("#view-about").innerHTML = `
@@ -265,6 +288,7 @@ function renderAbout(){
         ${PROFILE.skills.map(s => `<div class="card skill-box"><h3>${esc(tx(s.group))}</h3><div class="chips">${asList(s.items).map(i => s.slidesChip === i && (PROFILE.slides || []).length
           ? `<button class="chip slides-chip" data-slide="0" aria-haspopup="dialog">${esc(i)}<span class="slides-hint">${t("slidesHint")}</span></button>`
           : `<span class="chip">${esc(i)}</span>`).join("")}</div></div>`).join("")}
+        ${(PROFILE.slides || []).length ? `<div class="card skill-box stack-box"><h3>${t("slidesT")}</h3><button class="slide-stack" data-slide="0" aria-haspopup="dialog" aria-label="${esc(t("slidesT"))}">${PROFILE.slides.slice(0, 3).map((s, i) => `<img src="${esc(s.img)}" alt="" loading="lazy" decoding="async" class="k${i}">`).join("")}</button><p class="stack-n">${t("slidesN", {n: PROFILE.slides.length})}</p></div>` : ""}
         <div class="card skill-box"><h3>${t("certT")}</h3>${PROFILE.certs.map(c => `<div style="font-size:14.5px"><b>${esc(tx(c.name))}</b><div class="muted" style="font-size:13px">${esc(tx(c.org))} · ${esc(c.year)}</div></div>`).join("")}</div>
         <div class="card skill-box"><h3>${t("langT")}</h3><div class="chips">${PROFILE.languages.map(l => `<span class="chip">${esc(tx(l.n))} · ${esc(tx(l.l))}</span>`).join("")}</div></div>
         <button class="btn primary" data-view="resume">${ic("mail", 16)}${t("heroCta2")}</button>
@@ -315,7 +339,7 @@ function renderResume(){
         <p class="res-pick-l">${t("resReqPick")}</p>
         <div class="seg res-pick" role="group">${PROFILE.roles.map(r => `<button aria-pressed="${tr === r.track}" data-rtrack="${r.track}">${esc(tx(r.name))}</button>`).join("")}</div>
         <ul class="res-hl">${(role ? role.strengths : []).map(s => `<li>${esc(tx(s)[0])}</li>`).join("")}</ul>
-        <div class="cta">${mail ? `<a class="btn on-field" href="${esc(mail)}">${ic("mail", 16)}${t("resReqMail")}</a>` : ""}${P.contact.filter(c => c.id === "linkedin" && c.href).map(c => `<a class="btn on-field ghost" href="${esc(c.href)}" target="_blank" rel="noopener noreferrer">${ic(c.id, 16)}${esc(c.label)}</a>`).join("")}</div>
+        <div class="cta">${mail ? `<a class="btn on-field" href="${esc(mail)}">${ic("mail", 16)}${t("resReqMail")}</a>` : ""}${m ? `<button class="btn on-field ghost copy-mail" data-copy="${esc(m.href.replace(/^mailto:/, ""))}"><span class="cm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" class="i-copy"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg viewBox="0 0 24 24" class="i-ok"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="cm-t"><span class="a">${t("copyMail")}</span><span class="b">${t("copied")}</span></span></button>` : ""}${P.contact.filter(c => c.id === "linkedin" && c.href).map(c => `<a class="btn on-field ghost" href="${esc(c.href)}" target="_blank" rel="noopener noreferrer">${ic(c.id, 16)}${esc(c.label)}</a>`).join("")}</div>
       </div>
     </section>`;
   $$("[data-rtrack]").forEach(b => b.onclick = () => { state.resTrack = b.dataset.rtrack; renderResume(); setHash("resume/" + state.resTrack); });

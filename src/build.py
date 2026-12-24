@@ -112,7 +112,7 @@ def main():
     html = (SRC / "template.html").read_text(encoding="utf-8")
     if STYLE == "ez": html = html.replace('<html lang="zh-Hant">', '<html lang="zh-Hant" data-style="ez">', 1).replace("family=Schibsted+Grotesk:wght@400..900", "family=Noto+Serif+TC:wght@400;600;900")
     fonts_css = ""
-    css = "\n".join((SRC / f).read_text(encoding="utf-8") for f in ("tokens.css", "legacy.css", "styles.css", "design.css") + (("ez.css",) if STYLE == "ez" else ()))
+    css = "\n".join((SRC / f).read_text(encoding="utf-8") for f in ("tokens.css", "legacy.css", "styles.css", "design.css") + (("ez.css",) if STYLE == "ez" else ()) + ("motion.css",))
     if STYLE == "ez":   # 內嵌拉丁字型（Playfair Display、Inter），離線也能顯示正確字型
         fd = SRC / "vendor" / "fonts"; faces = []
         for fn, fam, w, st in (("playfair-display-latin-400-normal", "Playfair Display", 400, "normal"), ("playfair-display-latin-400-italic", "Playfair Display", 400, "italic"),
@@ -122,7 +122,7 @@ def main():
             if p.exists():
                 faces.append(f'@font-face{{font-family:"{fam}";font-style:{st};font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(p.read_bytes()).decode()}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}}')
         fonts_css = "\n".join(faces)   # 字型放在頁面後段：讓搜尋引擎與 AI 一打開就先讀到內容
-    app = "\n".join((SRC / f).read_text(encoding="utf-8") for f in ("app_core.js", "app_kb.js", "app_pages.js", "app_home.js", "app_ez.js", "app_boot.js"))
+    app = "\n".join((SRC / f).read_text(encoding="utf-8") for f in ("app_core.js", "app_kb.js", "app_pages.js", "app_home.js", "app_ez.js", "app_motion.js", "app_boot.js"))
     av = SRC / "vendor" / "avatar.jpg"   # 個人簡介頭像（大頭照）
     app = app.replace("__AVATAR_SRC__", ("data:image/jpeg;base64," + __import__("base64").b64encode(av.read_bytes()).decode()) if av.exists() else "")
     k_css, k_js = katex_assets()

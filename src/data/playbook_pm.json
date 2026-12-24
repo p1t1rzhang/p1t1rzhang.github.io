@@ -118,7 +118,8 @@
      "t": "flow",
      "id": "frame"
     }
-   ]
+   ],
+   "widget": "wscheck"
   },
   {
    "id": "context",

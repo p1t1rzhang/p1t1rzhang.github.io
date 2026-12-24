@@ -73,7 +73,8 @@ async function loadData(){
   }
   if (!state.data && window.DAILY_MODELS){ state.data = window.DAILY_MODELS; state.source = "js"; }
   if (state.data && !Array.isArray(state.data.models)) state.data = null;
-  renderRadar();
+  state.loading = false; renderRadar();
+  if (state.data){ const rb = $("#radarBody"); rb.classList.add("sk-in"); setTimeout(() => rb.classList.remove("sk-in"), 900); }
   if (state.server && isStale()) refresh(false);
 }
 function isStale(){
@@ -151,6 +152,14 @@ function renderRadarHead(){
 function renderRadar(){
   renderRadarHead(); updateFresh();
   const body = $("#radarBody"), d = state.data, BD = t("bdLabel");
+  if (!d && state.loading){   /* 資料還在載入：先放骨架，載入後再淡入 */
+    const sk = (w, h = 14) => `<span class="sk" style="width:${w};height:${h}px"></span>`;
+    body.innerHTML = `<div class="sk-wrap" aria-busy="true" aria-label="${esc(t("fetching"))}">
+      <div class="stat-row">${[0,1,2,3].map(() => `<div class="card stat">${sk("60%", 12)}${sk("45%", 30)}</div>`).join("")}</div>
+      <div class="card dist sk-dist">${sk("30%", 16)}${[90, 72, 60, 48, 36].map(w => `<div class="sk-row">${sk("22%", 12)}${sk(w + "%", 10)}</div>`).join("")}</div>
+      <div class="sk-cards">${[0,1,2].map(() => `<div class="card sk-card"><div class="sk-head"><span class="sk sk-ring"></span><div style="flex:1">${sk("55%", 18)}${sk("35%", 12)}</div></div>${sk("100%", 12)}${sk("92%", 12)}${sk("70%", 12)}</div>`).join("")}</div></div>`;
+    return;
+  }
   if (!d){
     body.innerHTML = `<div class="card empty"><div style="font-size:40px">📡</div><h3>${t("rEmptyT")}</h3><p class="muted" style="max-width:560px;margin:0 auto">${t("rEmptyD")}</p>
       <div style="margin-top:14px"><button class="btn" data-goto="workflow">${t("rEmptyBtn")}</button></div></div>`;

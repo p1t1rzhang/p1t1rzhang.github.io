@@ -117,9 +117,9 @@ zh: {
   quizEyebrow:"Quiz", quizTitle:"隨機抽考", quizLede:"看白話描述猜是哪個方法。答錯也沒關係，點「看詳情」就能複習。",
   qAll:"全部", qML:"ML 演算法", qStat:"統計與因果", qWhich:"這段描述的是哪一個方法？", qRight:"答對了！", qWrong:"再想想：正確答案是 {n}。", qNext:"下一題 →", qSee:"看詳情", qScore:"答對 {a} / {b}",
   /* 關於我 */
-  aboutEyebrow:"About", expT:"經歷", projT:"專案與競賽", eduT:"學歷", skillT:"技能", certT:"證照", langT:"語言", slidesHint:"點擊查看範本", slideClose:"關閉", slidePrev:"上一張", slideNext:"下一張", contactT:"聯絡方式", factsT:"快速認識", seeCase:"看案例 →",
+  aboutEyebrow:"About", expT:"經歷", projT:"專案與競賽", eduT:"學歷", skillT:"技能", certT:"證照", langT:"語言", slidesHint:"點擊查看範本", slideClose:"關閉", slidePrev:"上一張", slideNext:"下一張", contactT:"聯絡方式", factsT:"快速認識", seeCase:"看案例 →", slidesT:"簡報範例", slidesN:"{n} 張 · 點擊翻看",
   /* 履歷 */
-  resEyebrow:"Resume", repoT:"程式碼公開在 GitHub", repoText:"這是個人練習專案，完整程式碼與說明文件都放在 GitHub 上。", repoBtn:"看 GitHub 原始碼", resReqT:"對我的履歷有興趣嗎？", resReqText:"完整履歷不放在公開網站上。歡迎寄信給我，告訴我你在看哪個職缺，我會直接回信附上 PDF。", resReqPick:"想看哪個版本？", resReqMail:"寄信索取履歷", resReqSubject:"索取履歷｜{role}版本", resTitle:"網頁版履歷", resLede:"依職缺切換三個版本，可直接列印或另存 PDF。", print:"列印／存成 PDF", resFor:"版本：",
+  resEyebrow:"Resume", repoT:"程式碼公開在 GitHub", repoText:"這是個人練習專案，完整程式碼與說明文件都放在 GitHub 上。", repoBtn:"看 GitHub 原始碼", resReqT:"對我的履歷有興趣嗎？", resReqText:"完整履歷不放在公開網站上。歡迎寄信給我，告訴我你在看哪個職缺，我會直接回信附上 PDF。", resReqPick:"想看哪個版本？", resReqMail:"寄信索取履歷", copyMail:"複製 Email", copied:"已複製", toastCopied:"已複製 Email：{e}", resReqSubject:"索取履歷｜{role}版本", resTitle:"網頁版履歷", resLede:"依職缺切換三個版本，可直接列印或另存 PDF。", print:"列印／存成 PDF", resFor:"版本：",
   rsSummary:"摘要", rsEdu:"學歷", rsExp:"工作經歷", rsProj:"領導與專案", rsSkills:"技能與證照", rsLang:"語言", rsCert:"證照",
   resNote:"網頁版已移除電話與實習公司內部數字；完整版履歷可透過 LinkedIn 索取。",
   /* 搜尋 */
@@ -127,7 +127,7 @@ zh: {
   sEmpty:"站內找不到「{q}」。試試英文名、中文名或概念，或改用 Google 搜尋：", sGoogle:"不是你要找的嗎？改用 Google 搜尋「{q}」", sGoogle2:"用 Google 搜尋「{q}」", sGoogleSub:"在新分頁開啟 google.com 搜尋結果 ↗",
   sHint:"試試：", sTry:["RFM","XGBoost","DiD","市場規模","MECE","RICE","A/B 測試"],
   footNote:"© 2026 Pete Zhang · 本站內容中英雙語；案例中的內部數字已依隱私原則移除。", footKB:"知識庫", footResume:"履歷", footTop:"回到頂端 ↑",
-  toastLang:"已切換為中文",
+  toastLang:"已切換為中文", wsT:"自我檢查：這題定義好了嗎？", wsS:"動手分析前，逐格確認問題陳述表填完了沒有。", wsDone:"七格都確認了，可以開始拆議題樹。", wsLeft:"還差 {n} 格", wsReset:"重設", wsItems:["基本問題｜改寫成一句具體、可衡量、有期限的問題","背景｜為什麼是現在？之前發生了什麼？","決策者與利害關係人｜誰要點頭？誰能否決？","成功標準｜KPI 是什麼？定義和比較期間對齊了嗎？","範圍｜哪些部門、產品、地區在內？哪些在外？為什麼？","限制｜人力、預算、期限，以及快／好／便宜的優先順序","關鍵資訊來源｜先查公開資料，再決定找誰聊、看哪些數據"],
 },
 en: {
   skip:"Skip to content", brandName:"Pete Zhang", brandSub:"Strategy × Data × Delivery",
@@ -216,15 +216,15 @@ en: {
   dFamily:"Same family: ", dOnly:"This family has a single representative {w}.", dAlgo:"algorithm", dMethod:"method", dHF:"Related models on today's radar", dYear:"{y}", dPete:"Where I've used it", dInfo:"Info",
   quizEyebrow:"Quiz", quizTitle:"Random quiz", quizLede:"Guess the method from its plain-language description. Wrong answers are fine — open the details to review.",
   qAll:"All", qML:"ML algorithms", qStat:"Stats & causal", qWhich:"Which method does this describe?", qRight:"Correct!", qWrong:"Not quite: the answer is {n}.", qNext:"Next →", qSee:"See details", qScore:"{a} / {b} correct",
-  aboutEyebrow:"About", expT:"Experience", projT:"Leadership & projects", eduT:"Education", skillT:"Skills", certT:"Certification", langT:"Languages", slidesHint:"click to view samples", slideClose:"Close", slidePrev:"Previous", slideNext:"Next", contactT:"Contact", factsT:"At a glance", seeCase:"See the case →",
-  resEyebrow:"Résumé", repoT:"The code is on GitHub", repoText:"A personal practice project; the full code and README are on GitHub.", repoBtn:"View on GitHub", resReqT:"Interested in my résumé?", resReqText:"My full résumé isn't published here. Email me with the role you're hiring for and I'll reply with a PDF.", resReqPick:"Which version?", resReqMail:"Email me for my résumé", resReqSubject:"Résumé request | {role}", resTitle:"Web résumé", resLede:"Switch between three versions by role; print or save as PDF.", print:"Print / save as PDF", resFor:"Version: ",
+  aboutEyebrow:"About", expT:"Experience", projT:"Leadership & projects", eduT:"Education", skillT:"Skills", certT:"Certification", langT:"Languages", slidesHint:"click to view samples", slideClose:"Close", slidePrev:"Previous", slideNext:"Next", contactT:"Contact", factsT:"At a glance", seeCase:"See the case →", slidesT:"Slide samples", slidesN:"{n} slides · click to browse",
+  resEyebrow:"Résumé", repoT:"The code is on GitHub", repoText:"A personal practice project; the full code and README are on GitHub.", repoBtn:"View on GitHub", resReqT:"Interested in my résumé?", resReqText:"My full résumé isn't published here. Email me with the role you're hiring for and I'll reply with a PDF.", resReqPick:"Which version?", resReqMail:"Email me for my résumé", copyMail:"Copy email", copied:"Copied", toastCopied:"Email copied: {e}", resReqSubject:"Résumé request | {role}", resTitle:"Web résumé", resLede:"Switch between three versions by role; print or save as PDF.", print:"Print / save as PDF", resFor:"Version: ",
   rsSummary:"Summary", rsEdu:"Education", rsExp:"Experience", rsProj:"Leadership & Projects", rsSkills:"Skills & Certifications", rsLang:"Languages", rsCert:"Certification",
   resNote:"The web version omits phone number and internal company figures; the full résumé is available on request via LinkedIn.",
   sCases:"Cases", sPlay:"Playbooks", sAlgo:"ML algorithms", sStat:"Stats & causal methods", sFlow:"Analytics workflow", sNode:"Taxonomy nodes", sModel:"Today's models",
   sEmpty:"Nothing on this site matches \"{q}\". Try another name or concept, or search Google:", sGoogle:"Not what you need? Search Google for \"{q}\"", sGoogle2:"Search Google for \"{q}\"", sGoogleSub:"Opens google.com in a new tab ↗",
   sHint:"Try: ", sTry:["RFM","XGBoost","DiD","market sizing","MECE","RICE","A/B test"],
   footNote:"© 2026 Pete Zhang · Bilingual site; internal figures in case studies are removed for confidentiality.", footKB:"Knowledge base", footResume:"Résumé", footTop:"Back to top ↑",
-  toastLang:"Switched to English",
+  toastLang:"Switched to English", wsT:"Self-check: is the problem defined?", wsS:"Before any analysis, tick off each field of the problem statement worksheet.", wsDone:"All seven fields confirmed: time to build the issue tree.", wsLeft:"{n} to go", wsReset:"Reset", wsItems:["Basic question | rewrite it as one specific, measurable, time-bound question","Context | why now? what happened before?","Decision makers & stakeholders | who must say yes? who can veto?","Criteria for success | which KPIs? are definitions and comparison periods aligned?","Scope | which departments, products, regions are in or out, and why?","Constraints | people, budget, deadline, and the fast/good/cheap priority","Key sources of insight | do the desk research first, then decide whom to ask and which data to pull"],
 }};
 function t(k, vars){
   let s = (UI[LANG] && k in UI[LANG]) ? UI[LANG][k] : UI.zh[k];
@@ -341,14 +341,20 @@ const state = {
   view: "home", data: null, source: "none", server: false, refreshing: false,
   group: "all", sort: "score", showQuant: false, listMode: "picks",
   stage: "frame", mtree: "ml", caseId: null, track: "consulting", openItem: null,
-  role: "consulting", workFilter: "all", resTrack: "consulting", quiz: {pool:"all", n:0, ok:0, cur:null, answered:false},
+  role: "consulting", workFilter: "all", loading: true, resTrack: "consulting", quiz: {pool:"all", n:0, ok:0, cur:null, answered:false},
 };
 
 /* ═════════════════════════ 通知 ═════════════════════════ */
-function toast(msg){
-  const el = document.createElement("div"); el.className = "toast"; el.textContent = msg; el.setAttribute("role","status");
-  document.body.appendChild(el); setTimeout(() => el.remove(), 4200);
+/* 通知：從下方彈入、自動收起；新通知會先把舊的收掉（不會疊成一排）。opt.ok 會加一個打勾圖示 */
+function toast(msg, opt={}){
+  $$(".toast").forEach(dismissToast);
+  const el = document.createElement("div"); el.className = "toast" + (opt.ok ? " ok" : ""); el.setAttribute("role","status");
+  el.innerHTML = (opt.ok ? '<svg class="toast-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>' : "") + `<span>${esc(msg)}</span>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+  el._t = setTimeout(() => dismissToast(el), opt.ms || 3200);
 }
+function dismissToast(el){ if (el._gone) return; el._gone = true; clearTimeout(el._t); el.classList.remove("in"); el.classList.add("out"); setTimeout(() => el.remove(), 320); }
 
 /* ═════════════════════════ 圖示 ═════════════════════════ */
 const ICON = {
@@ -366,6 +372,7 @@ const ICON = {
   mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
   print:'<path d="M7 9V3h10v6M7 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-3"/><rect x="7" y="14" width="10" height="7" rx="1"/>',
   chev:'<path d="m6 9 6 6 6-6"/>',
+  check:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.5 3 3 5-6"/>',
 };
 const ic = (k, s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ""}</svg>`;
 const TRACK_ICON = {consulting:"compass", data:"chart", pm:"kanban"};
